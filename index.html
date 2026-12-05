@@ -7,7 +7,7 @@
   <meta name="description" content="Grant Mitchell — Applied Mathematics (Decision and Control) at Harvard. Research on agent-coordinated trust-region Bayesian optimization.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>
     // Apply a saved theme before first paint to avoid a flash.
     try {
@@ -27,7 +27,7 @@
       --accent-ink: #047857;      /* darker emerald for text on light bg */
       --accent-soft: rgba(16, 185, 129, 0.10);
       --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
-      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --radius: 10px;
       --maxw: 1040px;
@@ -65,8 +65,8 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: var(--serif);
-      font-size: 1.0625rem;
+      font-family: var(--sans);
+      font-size: 1rem;
       line-height: 1.65;
       transition: background-color .2s ease, color .2s ease;
     }
@@ -107,7 +107,7 @@
       font-family: var(--mono); font-size: 1.6rem; font-weight: 500;
       border: 1px solid var(--border);
     }
-    .intro h1 { margin: 0 0 6px; font-size: 2.1rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
+    .intro h1 { margin: 0 0 6px; font-size: 2.1rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; }
     .intro p { margin: 0; color: var(--muted); max-width: 62ch; }
     .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-family: var(--mono); font-size: .82rem; }
 
@@ -119,6 +119,7 @@
       color: var(--accent-ink); margin: 0 0 8px;
     }
     h2 { margin: 0 0 14px; font-size: 1.55rem; font-weight: 600; line-height: 1.25; }
+    .subhead { margin: -6px 0 16px; font-size: 1.2rem; font-style: italic; color: var(--muted); }
     .lede { max-width: 68ch; margin: 0 0 14px; }
 
     /* Research figures */
@@ -251,8 +252,8 @@
 
     <main>
       <section id="research" aria-labelledby="research-title">
-        <p class="eyebrow">Current research</p>
-        <h2 id="research-title">Agent-coordinated trust regions for Bayesian optimization</h2>
+        <h2 id="research-title">Current research</h2>
+        <p class="subhead">Agent-coordinated trust regions for Bayesian optimization</p>
         <p class="lede">I'm extending the TuRBO algorithm for Bayesian optimization into an agent–coordinator framework, treating each of TuRBO's trust regions as an agent. Naive agent navigation of the design space limits what a run can reveal and inflates costs when every evaluation is an expensive simulation.</p>
         <p class="lede">I'm addressing those limits through a global-state coordinator architecture, agent-to-agent communication, and embedded information.</p>
 
@@ -260,9 +261,7 @@
       </section>
 
       <section id="projects" aria-labelledby="projects-title">
-        <p class="eyebrow">Code</p>
         <h2 id="projects-title">Projects</h2>
-        <div class="filters" id="filters" role="group" aria-label="Filter projects by tag"></div>
         <div class="grid" id="grid" aria-live="polite"></div>
       </section>
     </main>
@@ -425,34 +424,16 @@
       });
     }
 
-    // Filters
-    let activeTag = "All";
-    function renderFilters() {
-      const tags = ["All", ...new Set(PROJECTS.flatMap((p) => p.tags))];
-      $("#filters").innerHTML = tags.map((t) =>
-        `<button class="filter" type="button" data-tag="${esc(t)}" aria-pressed="${t === activeTag}">${esc(t)}</button>`
-      ).join("");
-      $("#filters").onclick = (e) => {
-        const b = e.target.closest("[data-tag]");
-        if (!b) return;
-        activeTag = b.dataset.tag;
-        renderFilters();
-        renderGrid();
-      };
-    }
-
     // Cards
     function renderGrid() {
-      const list = PROJECTS.filter((p) => activeTag === "All" || p.tags.includes(activeTag));
-      $("#grid").innerHTML = list.length ? list.map((p) => `
+      $("#grid").innerHTML = PROJECTS.map((p) => `
         <button class="card" type="button" data-id="${esc(p.id)}" aria-haspopup="dialog">
-          ${p.featured ? `<span class="featured-badge">● Featured</span>` : ""}
           <span class="file">${esc(p.file)}</span>
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.summary)}</p>
           <span class="tags">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</span>
-          <span class="more">details →</span>
-        </button>`).join("") : `<p class="empty">No projects with this tag yet.</p>`;
+          <span class="more">Details →</span>
+        </button>`).join("");
     }
     $("#grid").addEventListener("click", (e) => {
       const c = e.target.closest("[data-id]");
@@ -500,7 +481,6 @@
 
     $("#year").textContent = new Date().getFullYear();
     renderFigures();
-    renderFilters();
     renderGrid();
   </script>
 </body>
