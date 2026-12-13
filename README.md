@@ -12,7 +12,7 @@
 
 ## Overview
 
-Engineering design problems often have dozens of parameters and an expensive simulation behind every evaluation. Bayesian optimization handles expensive evaluations well but struggles as dimension grows. **TuRBO** addresses this by searching inside local trust regions instead of the whole space.
+Engineering design problems can involve many parameters at once, with an expensive simulation or physical test behind every evaluation. Bayesian optimization is adaptive: it uses each result to choose the next run, which can reach good designs in fewer trials. It struggles as the number of parameters grows, and TuRBO addresses this by searching inside local trust regions instead of the whole space.
 
 This project extends TuRBO by treating each trust region as an **agent** under a shared **coordinator**:
 
