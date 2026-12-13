@@ -1,6 +1,6 @@
 # Agent-Coordinated Trust Regions for High-Dimensional Design Optimization
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-grantmitchell--dev.github.io-10B981?style=flat-square)](https://grantmitchell-dev.github.io)
+[![Website](https://img.shields.io/badge/Portfolio-grantmitchell--dev.github.io-10B981?style=flat-square)](https://grantmitchell-dev.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Grant_Mitchell-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/grant-mitchell-a0a4aa311)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
